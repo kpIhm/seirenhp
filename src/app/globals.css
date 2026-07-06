@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  /* Clinical Glass — Seiren brand palette (burgundy + charcoal) */
+  --background: #ffffff;
+  --surface: #faf5f6;
+  --surface-strong: #f5eaec;
+  --foreground: #201a1d;
+  --muted-foreground: #5b5458;
+
+  --primary: #8c4a5d;
+  --primary-dark: #6f3a49;
+  --primary-light: #b97a8c;
+  --on-primary: #ffffff;
+
+  --accent: #69696b;
+  --on-accent: #ffffff;
+
+  --border: #e7dcdf;
+  --destructive: #dc2626;
+  --brand-logo-blue: #1a73c1;
+
+  /* Glass */
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-bg-strong: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-blur: 18px;
+  --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--primary-light);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --font-heading: var(--font-gowun-dodum);
+  --font-brand: var(--font-gowun-batang);
+  --font-sans: var(--font-noto-sans-kr);
+  --color-brand-logo-blue: var(--brand-logo-blue);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(900px 500px at 90% 0%, rgba(185, 122, 140, 0.14), transparent 60%),
+    radial-gradient(700px 450px at 5% 100%, rgba(140, 74, 93, 0.08), transparent 55%),
+    var(--background);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading), var(--font-sans), system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* Glassmorphism utility — frosted glass panels for nav, cards, modals */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+}
+
+.glass-strong {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
