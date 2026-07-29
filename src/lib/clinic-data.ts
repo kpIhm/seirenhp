@@ -134,10 +134,18 @@ export const treatments: Treatment[] = [
   },
   {
     category: "피부과",
+    name: "울쎄라 리프팅",
+    description:
+      "고강도 집속 초음파(HIFU)로 깊은 SMAS층까지 열 응고점을 만들어 즉각적인 조직 수축과 리프팅 효과를 기대할 수 있는 시술입니다.",
+    tags: ["HIFU", "SMAS층", "즉각리프팅"],
+    slug: "ulthera",
+  },
+  {
+    category: "피부과",
     name: "레이저 리프팅",
     description:
-      "울쎄라, 3D Deep 레이저, 리니어펌 등 다양한 리프팅 장비로 피부 탄력을 관리합니다. 피부 상태에 따라 적합한 장비를 조합해 안내드립니다.",
-    tags: ["울쎄라", "3D Deep 레이저", "리니어펌"],
+      "3D Deep 레이저, 리니어펌 등 다양한 리프팅 장비로 피부 탄력을 관리합니다. 피부 상태에 따라 적합한 장비를 조합해 안내드립니다.",
+    tags: ["3D Deep 레이저", "리니어펌"],
   },
   {
     category: "피부과",

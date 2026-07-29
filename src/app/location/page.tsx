@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowSquareOut, Clock, MapPinLine, PhoneCall } from "@phosphor-icons/react/dist/ssr";
 import GlassCard from "@/components/GlassCard";
 import { clinic } from "@/lib/clinic-data";
@@ -9,7 +10,6 @@ export const metadata: Metadata = {
 };
 
 const mapQuery = encodeURIComponent(clinic.address);
-const mapEmbedSrc = `https://maps.google.com/maps?q=${mapQuery}&z=16&output=embed`;
 
 const externalMaps = [
   { label: "카카오맵에서 보기", href: `https://map.kakao.com/link/search/${mapQuery}` },
@@ -28,17 +28,15 @@ export default function LocationPage() {
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1.3fr_1fr]">
         <GlassCard strong className="relative overflow-hidden p-0">
-          <iframe
-            title="세이렌 클리닉 위치 지도"
-            src={mapEmbedSrc}
-            className="h-80 w-full sm:h-[420px]"
-            style={{ border: 0 }}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-          <p className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 translate-y-3 whitespace-nowrap rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-on-primary shadow-lg sm:text-sm">
-            {clinic.landmark}
-          </p>
+          <div className="relative h-80 w-full sm:h-[420px]">
+            <Image
+              src="/오시는길.jpg"
+              alt="세이렌 클리닉 오시는 길 지도"
+              fill
+              sizes="(max-width: 1024px) 100vw, 60vw"
+              className="object-cover"
+            />
+          </div>
         </GlassCard>
 
         <div className="flex flex-col gap-5">
