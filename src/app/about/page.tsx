@@ -13,9 +13,16 @@ import GlassCard from "@/components/GlassCard";
 import { clinic, doctors } from "@/lib/clinic-data";
 
 export const metadata: Metadata = {
-  title: "병원소개 | 세이렌 클리닉",
-  description: "세이렌 클리닉의 진료 철학과 청결한 진료 환경을 소개합니다.",
+  title: "병원소개 | 대표원장 인사말",
+  alternates: { canonical: "/about" },
+  description: "세이렌의원 대표원장 인사말, 세이렌의 약속, 의료진을 소개합니다.",
 };
+
+const promises = [
+  "정직한 제품과 다양한 임상 경험을 토대로, 고객이 만족하는 의료 서비스를 제공하겠습니다.",
+  "미(美)는 아트(ART)라는 생각으로, 독창적이고 오래가는 심미감을 전해 드리겠습니다.",
+  "모두가 건강한 아름다움을 간직하는 그날을 위해 최선을 다하는 세이렌이 되겠습니다.",
+];
 
 const principles = [
   {
@@ -48,7 +55,7 @@ export default function AboutPage() {
           병원소개
         </span>
         <h1 className="mt-5 max-w-2xl text-3xl font-medium leading-snug text-foreground sm:text-4xl">
-          청결함과 투명함을 진료의 기본값으로 두는 곳,
+          안면거상술과 실리프팅 중심으로 진료하는
           <br />
           <span className="text-primary">{clinic.name}</span>입니다.
         </h1>
@@ -57,6 +64,38 @@ export default function AboutPage() {
           안면거상술·지방성형 상담까지 한 곳에서 이어지는 케어를 제공합니다. 모든 상담은 강요
           없이, 충분한 설명과 함께 진행됩니다.
         </p>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <GlassCard strong className="grid gap-8 p-8 sm:p-10 md:grid-cols-[1.4fr_1fr]">
+          <div>
+            <p className="text-sm font-medium text-primary">대표원장 인사말</p>
+            <div className="mt-4 space-y-4 text-base leading-relaxed text-foreground/90">
+              <p>안녕하세요. 세이렌의원 피부과·성형외과 대표원장 임기표입니다.</p>
+              <p>
+                세이렌의원 피부과·성형외과는 축적된 경험과 노하우를 바탕으로 진료합니다. 세심한 손길의
+                디자인과 전문적인 시술로 안전하고 확실하게, 본연의 아름다움을 극대화해 드립니다.
+              </p>
+              <p>또한 오직 고객을 위해 끊임없이 연구하고, 고객 만족을 위해 노력하는 병원입니다.</p>
+              <p>감사합니다.</p>
+            </div>
+            <p className="mt-6 text-sm text-muted-foreground">세이렌의원 피부과·성형외과</p>
+            <p className="font-brand mt-1 text-xl text-foreground">대표원장 임기표</p>
+          </div>
+          <div>
+            <p className="text-sm font-medium text-primary">세이렌의 약속</p>
+            <ol className="mt-4 space-y-4">
+              {promises.map((promise, i) => (
+                <li key={promise} className="flex gap-3">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-on-primary">
+                    {i + 1}
+                  </span>
+                  <span className="text-sm leading-relaxed text-foreground/90">{promise}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </GlassCard>
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-4 sm:px-6">

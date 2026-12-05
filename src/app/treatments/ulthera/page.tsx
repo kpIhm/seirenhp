@@ -5,7 +5,8 @@ import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import GlassCard from "@/components/GlassCard";
 
 export const metadata: Metadata = {
-  title: "울쎄라 리프팅 | 세이렌 클리닉",
+  title: "울쎄라 리프팅 | 서울대입구역 피부과",
+  alternates: { canonical: "/treatments/ulthera" },
   description:
     "고강도 집속 초음파(HIFU)로 깊은 SMAS층까지 열 응고점을 만들어 즉각적인 수축과 리프팅 효과를 기대할 수 있는 울쎄라 시술을 안내합니다.",
 };
@@ -14,11 +15,11 @@ export default function UltheraPage() {
   return (
     <div className="mx-auto w-full max-w-4xl px-4 pb-16 pt-10 sm:px-6">
       <Link
-        href="/treatments"
+        href="/departments/dermatology"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
       >
         <ArrowLeft size={16} aria-hidden />
-        시술안내 목록으로
+        피부과 목록으로
       </Link>
 
       <span className="mt-6 inline-flex items-center rounded-full border border-border bg-white/60 px-4 py-1.5 text-xs font-medium text-primary">

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { PhoneCall } from "@phosphor-icons/react/dist/ssr";
 import GlassCard from "@/components/GlassCard";
 import ReservationForm from "@/components/ReservationForm";
 import { clinic } from "@/lib/clinic-data";
 
 export const metadata: Metadata = {
-  title: "온라인예약 | 세이렌 클리닉",
-  description: "세이렌 클리닉 온라인 상담 신청 페이지입니다.",
+  title: "상담예약",
+  alternates: { canonical: "/reservation" },
+  description: "세이렌의원 온라인 상담 신청 페이지입니다.",
 };
 
 export default function ReservationPage() {
@@ -24,7 +26,9 @@ export default function ReservationPage() {
       </p>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_320px]">
-        <ReservationForm />
+        <Suspense fallback={<div className="glass-strong h-96 rounded-3xl" />}>
+          <ReservationForm />
+        </Suspense>
 
         <div className="flex flex-col gap-5">
           <GlassCard>
@@ -36,7 +40,7 @@ export default function ReservationPage() {
               {clinic.phone}
             </a>
             <p className="mt-2 text-xs text-muted-foreground">
-              평일 10:00 - 19:00 · 토요일 10:00 - 15:00
+              평일 10:00 - 19:00 · 토요일 10:00 - 15:00 · 일요일·공휴일 휴진
             </p>
           </GlassCard>
 
@@ -45,7 +49,7 @@ export default function ReservationPage() {
             <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
               <li>· 개인의 피부·골격 상태에 따라 결과와 회복 기간이 달라질 수 있습니다.</li>
               <li>· 정확한 진단과 비용 안내는 방문 상담 후 확정됩니다.</li>
-              <li>· 미성년자는 보호자 동의 하에 상담을 진행합니다.</li>
+              <li>· 만 14세 미만은 온라인 신청 대신 보호자와 함께 전화로 상담을 신청해주세요.</li>
             </ul>
           </GlassCard>
         </div>

@@ -15,7 +15,9 @@ export default function Footer() {
               height={178}
               className="h-14 w-auto"
             />
-            <p className="mt-3 text-sm text-muted-foreground">{clinic.tagline}</p>
+            <p className="mt-3 text-sm text-muted-foreground">
+              {clinic.name} {clinic.departments}
+            </p>
           </div>
 
           <div>
@@ -62,10 +64,20 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-border pt-6 text-xs text-muted-foreground">
+        <div className="mt-10 border-t border-border pt-6 text-xs leading-relaxed text-muted-foreground">
           <p>
-            시술 전 부작용 및 개인차에 대한 충분한 상담이 진행됩니다. 본 웹사이트의 시술 정보는
-            의료광고 관련 법령을 준수하여 제공됩니다.
+            <Link href="/privacy" className="font-bold text-foreground hover:text-primary">
+              개인정보처리방침
+            </Link>
+          </p>
+          <p className="mt-3">
+            {clinic.name} · 대표자 {clinic.representative} · 사업자등록번호 {clinic.businessNumber}
+            <br />
+            {clinic.address} · T. {clinic.phone}
+          </p>
+          <p className="mt-3">
+            모든 시술은 개인에 따라 효과와 회복 기간이 다르며 부작용이 생길 수 있습니다. 시술 전
+            충분한 상담을 진행합니다.
           </p>
           <p className="mt-2">
             © {new Date().getFullYear()} {clinic.name}. All rights reserved.

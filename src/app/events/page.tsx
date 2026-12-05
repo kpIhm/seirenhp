@@ -3,8 +3,9 @@ import GlassCard from "@/components/GlassCard";
 import { posts } from "@/lib/clinic-data";
 
 export const metadata: Metadata = {
-  title: "이벤트·공지 | 세이렌 클리닉",
-  description: "세이렌 클리닉의 이벤트와 공지사항을 확인하세요.",
+  title: "이벤트·소식",
+  alternates: { canonical: "/events" },
+  description: "세이렌의원의 이벤트와 공지사항을 확인하세요.",
 };
 
 export default function EventsPage() {
@@ -14,7 +15,7 @@ export default function EventsPage() {
         이벤트 · 공지
       </span>
       <h1 className="mt-5 text-3xl font-medium leading-snug text-foreground sm:text-4xl">
-        세이렌 클리닉 소식
+        세이렌의원 소식
       </h1>
       <p className="mt-5 text-base leading-relaxed text-muted-foreground">
         진료시간 변경, 상담 이벤트 등 새로운 소식을 전해드립니다.

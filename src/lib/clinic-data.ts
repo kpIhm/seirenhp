@@ -1,11 +1,22 @@
+export const siteUrl = "https://www.seirenclinic.co.kr";
+
 export const clinic = {
-  name: "세이렌 클리닉",
+  name: "세이렌의원",
+  nameAlt: "세이렌 클리닉",
   nameEn: "Seiren Clinic",
-  tagline: "청결함이 곧 신뢰가 되는 곳",
+  departments: "피부과 · 성형외과",
+  tagline: "안면거상술 · 실리프팅 중심 진료",
+  slogan: "미(美)는 아트(ART)라는 생각으로, 오래가는 아름다움을 디자인합니다",
+  representative: "임기표",
+  businessNumber: "830-27-01523",
   phone: "02-876-3036",
   phoneHref: "tel:028763036",
   address: "서울 관악구 남부순환로 1812 윤건빌딩 5층",
+  addressStreet: "남부순환로 1812 윤건빌딩 5층",
+  addressLocality: "관악구",
+  addressRegion: "서울특별시",
   landmark: "서울대입구역 4번출구 스타벅스 5F",
+  mapLink: "https://map.naver.com/v5/search/" + encodeURIComponent("서울 관악구 남부순환로 1812"),
   hours: [
     { day: "평일", time: "10:00 - 19:00" },
     { day: "토요일", time: "10:00 - 15:00" },
@@ -86,99 +97,14 @@ export const doctors: Doctor[] = [
 ];
 
 export const navItems = [
-  { href: "/", label: "홈" },
   { href: "/about", label: "병원소개" },
-  { href: "/treatments", label: "시술안내" },
-  { href: "/reservation", label: "온라인예약" },
-  { href: "/events", label: "이벤트·공지" },
+  { href: "/departments/plastic-surgery", label: "성형외과" },
+  { href: "/departments/dermatology", label: "피부과" },
+  { href: "/departments/petit", label: "쁘띠성형" },
+  { href: "/departments/special-clinic", label: "특화클리닉" },
+  { href: "/events", label: "이벤트·소식" },
   { href: "/location", label: "오시는길" },
-];
-
-export type Treatment = {
-  category: "피부과" | "성형외과";
-  name: string;
-  description: string;
-  tags: string[];
-  slug?: string;
-};
-
-export const treatments: Treatment[] = [
-  {
-    category: "성형외과",
-    name: "안면거상술",
-    description:
-      "처진 피부와 근막을 근본적으로 끌어올려 얼굴 라인을 정돈하는 리프팅 수술입니다. 개인의 노화 정도와 골격에 맞춰 상담을 진행합니다.",
-    tags: ["안면거상술", "상담중심"],
-    slug: "facelift",
-  },
-  {
-    category: "성형외과",
-    name: "눈성형",
-    description:
-      "눈매와 인상을 고려한 맞춤 눈성형입니다. 눈 구조와 처짐 정도에 따라 방식을 달리 적용하며, 세부 방식은 1:1 상담을 통해 안내드립니다.",
-    tags: ["상안검", "하안검", "눈매교정", "하수증 수술", "앞트임", "뒤트임"],
-  },
-  {
-    category: "성형외과",
-    name: "코성형",
-    description:
-      "코의 기능과 라인을 함께 고려한 코성형입니다. 연골성형과 비중격성형을 통해 자연스러운 결과를 목표로 상담을 진행합니다.",
-    tags: ["연골성형", "비중격성형"],
-  },
-  {
-    category: "성형외과",
-    name: "지방성형",
-    description:
-      "지방흡입과 자가 지방이식을 통해 원하는 부위의 볼륨과 라인을 조절합니다. 개인별 체형과 목표에 맞춘 상담을 우선합니다.",
-    tags: ["지방흡입", "지방이식"],
-  },
-  {
-    category: "피부과",
-    name: "울쎄라 리프팅",
-    description:
-      "고강도 집속 초음파(HIFU)로 깊은 SMAS층까지 열 응고점을 만들어 즉각적인 조직 수축과 리프팅 효과를 기대할 수 있는 시술입니다.",
-    tags: ["HIFU", "SMAS층", "즉각리프팅"],
-    slug: "ulthera",
-  },
-  {
-    category: "피부과",
-    name: "레이저 리프팅",
-    description:
-      "3D Deep 레이저, 리니어펌 등 다양한 리프팅 장비로 피부 탄력을 관리합니다. 피부 상태에 따라 적합한 장비를 조합해 안내드립니다.",
-    tags: ["3D Deep 레이저", "리니어펌"],
-  },
-  {
-    category: "피부과",
-    name: "색소",
-    description:
-      "레이저토닝, IPL, 클라리티, 듀얼토닝으로 색소와 붉은기, 톤을 개선하는 관리입니다.",
-    tags: ["레이저토닝", "IPL", "클라리티", "듀얼토닝"],
-  },
-  {
-    category: "피부과",
-    name: "문신제거",
-    description: "레이저로 문신 색소를 단계적으로 분해해 자연스럽게 지워가는 시술입니다.",
-    tags: ["레이저", "색소분해"],
-  },
-  {
-    category: "피부과",
-    name: "제모레이저",
-    description: "불필요한 체모를 효과적으로 정리해 매끈한 피부를 관리하는 제모 시술입니다.",
-    tags: ["제모", "레이저"],
-  },
-  {
-    category: "피부과",
-    name: "울핏 지방분해 레이저",
-    description: "비수술적으로 부분 지방을 분해해 체형 라인을 관리하는 레이저 시술입니다.",
-    tags: ["지방분해", "비수술"],
-    slug: "ulfit",
-  },
-  {
-    category: "피부과",
-    name: "줄기세포 시술",
-    description: "피부 재생과 회복을 돕는 줄기세포 기반 관리 프로그램입니다.",
-    tags: ["재생", "회복관리"],
-  },
+  { href: "/reservation", label: "상담예약" },
 ];
 
 export type Post = {
