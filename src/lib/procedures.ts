@@ -7,6 +7,8 @@ export type Fact = { label: string; value: string };
 export type Step = { title: string; description: string };
 export type Section = { title: string; body?: string; items?: { name: string; description: string }[] };
 
+export type ProcedureImage = { src: string; alt: string; width: number; height: number; caption?: string };
+
 export type Procedure = {
   slug: string;
   department: "성형외과" | "피부과" | "쁘띠성형";
@@ -16,12 +18,14 @@ export type Procedure = {
   summary: string;
   metaDescription: string;
   candidates: string[];
+  candidatesImage?: ProcedureImage;
+  candidatesNote?: string;
   facts?: Fact[];
   principle?: string;
   sections?: Section[];
   steps?: Step[];
   combos?: { name: string; href?: string; why: string }[];
-  aftercare?: string[];
+  aftercare?: { title: string; body: string; items: string[] };
   price?: { label: string; value: string; note: string }[];
   cautions: string[];
   faqs?: { question: string; answer: string }[];
@@ -131,11 +135,92 @@ export const procedures: Procedure[] = [
     combos: [
       { name: "울트라콜", href: "/departments/petit", why: "눈밑 피부가 얇고 꺼진 경우 함께 합니다." },
       { name: "셀라스 프락셀 레이저", href: "/departments/dermatology", why: "눈밑 잔주름이 함께 있을 때 권합니다." },
+      {
+        name: "하안검 수술",
+        href: "/treatments/lower-blepharoplasty",
+        why: "피부가 많이 늘어나고 주름이 심하면 지방 재배치만으로는 부족해 하안검 수술을 권합니다.",
+      },
     ],
     cautions: [
       "수술 후 붓기와 멍이 생길 수 있으며, 개인에 따라 가라앉는 기간이 다릅니다.",
       "드물게 비대칭, 지방 재돌출, 결막 부종, 안구 건조가 생길 수 있습니다.",
       "눈 질환이나 복용 중인 약은 방문 상담 시 꼭 말씀해 주세요.",
+    ],
+  },
+  {
+    slug: "lower-blepharoplasty",
+    department: "성형외과",
+    departmentSlug: "plastic-surgery",
+    name: "하안검 수술",
+    aka: "눈밑 절개 · 지방 재배치 · 외안각 고정술 · 안륜근 중첩술",
+    summary:
+      "눈밑을 절개해 늘어난 눈밑 피부와 불룩한 지방을 정리하고, 남는 지방을 꺼진 눈물고랑으로 옮겨 눈밑 주름까지 함께 다루는 수술입니다.",
+    metaDescription:
+      "세이렌의원 하안검 수술. 늘어난 눈밑 피부와 불룩한 지방, 눈밑 주름을 함께 정리하는 수술과 외안각 고정술·안륜근 중첩술, 수술 후 주의사항을 안내합니다.",
+    candidates: [
+      "눈밑 지방이 불룩하게 튀어나온 분",
+      "눈밑 피부가 늘어져 나이 들어 보이는 분",
+      "처진 피부가 다크서클처럼 보이는 분",
+      "눈밑이 꺼지고 주름진 분",
+    ],
+    candidatesImage: {
+      src: "/lower-blepharoplasty-signs.jpg",
+      alt: "볼록하게 나온 눈밑, 처지고 늘어난 피부, 심한 눈밑주름, 심해진 다크서클을 표시한 눈밑 사진",
+      width: 1682,
+      height: 634,
+    },
+    candidatesNote:
+      "불룩한 지방과 함께 피부가 많이 늘어나고 주름이 심하면, 결막(눈꺼풀 안쪽)을 통한 눈밑 지방 재배치만으로는 늘어난 피부를 정리할 수 없어 하안검 수술을 권합니다.",
+    principle:
+      "눈밑 지방을 제거·재배치하고, 늘어난 안와 격막을 다시 단단하게 보강해 처지지 않게 합니다. 이때 눈밑 고랑을 박리해 꺼진 부위에 재배치한 지방을 넣고 고정 봉합해 고랑을 메웁니다. 절개선은 아주 가는 실로 미세 봉합합니다.",
+    sections: [
+      {
+        title: "함께 쓰는 기법",
+        body: "눈밑 상태에 따라 아래 기법을 함께 써서 늘어난 피부를 절제하고 불룩한 지방과 혈관을 정리합니다.",
+        items: [
+          {
+            name: "지방 재배치 · 격막 강화",
+            description: "남는 지방을 눈밑 고랑으로 옮겨 고정하고, 늘어난 안와 격막을 보강합니다.",
+          },
+          {
+            name: "외안각 당김술 · 고정술",
+            description:
+              "눈밑을 당겨 바깥 눈꼬리(외안각)의 골막에 걸어 고정합니다. 눈가 주름을 조금 더 당기고 애교살 모양을 살리는 데 도움을 줍니다.",
+          },
+          {
+            name: "안륜근 중첩술",
+            description:
+              "잔주름은 눈둘레근(안륜근)이 늘어나면서 붙어 있는 피부가 함께 주름지는 데서 생깁니다. 피부 밑 안륜근을 박리하고 늘어진 부분을 일부 절제해 겹쳐 봉합합니다.",
+          },
+        ],
+      },
+      {
+        title: "눈밑 주름이 조금 남을 수 있는 이유",
+        body: "가장 경계해야 할 부작용은 아래 눈꺼풀이 뒤집히는 외반증입니다. 이를 막기 위해 늘어난 피부는 반드시 앉은 자세에서 정확히 잰 뒤 남는 만큼만 잘라냅니다. 그래서 수술 후 눈밑 잔주름이 약간 남을 수 있습니다.",
+      },
+    ],
+    combos: [
+      {
+        name: "눈밑 지방 재배치",
+        href: "/treatments/under-eye-fat",
+        why: "피부 늘어짐이 적고 지방만 불룩한 경우에는 절개 없는 결막 지방 재배치가 맞을 수 있습니다.",
+      },
+    ],
+    aftercare: {
+      title: "수술 후 꼭 지켜 주세요: 지연출혈",
+      body: "수술 직후 괜찮아 보여도 지연출혈이 생길 수 있으며, 주로 수술 후 6시간 안에 생깁니다. 지연출혈은 바로 지혈이 필요한 응급상황입니다.",
+      items: [
+        "고혈압이 있거나, 피가 잘 멎지 않는 질환이 있거나, 아스피린 등 혈액을 묽게 하는 약을 드시는 분은 수술 전에 꼭 알려 주세요.",
+        "수술 후에는 절대 안정하시고, 귀가는 지하철·버스 대신 택시를 이용해 주세요.",
+        "눈 주위가 갑자기 붓거나 피가 고이고 통증이 심해지면 즉시 병원(02-876-3036)으로 연락하고 오셔야 합니다.",
+        "지연출혈을 방치하면 멍이 오래가고 외반증 가능성이 높아지며, 드물게 시력에 영향을 줄 수 있습니다.",
+      ],
+    },
+    cautions: [
+      "체질에 따라 흉터가 생길 수 있으며, 출혈·멍·통증·안구건조가 생길 수 있습니다.",
+      "아래 눈꺼풀이 뒤집히는 외반증이 생길 수 있어, 피부 절제량을 보수적으로 정합니다.",
+      "지연출혈은 응급상황이므로 위 수술 후 안내를 꼭 지켜 주세요.",
+      "복용 중인 약과 지병은 방문 상담 시 꼭 말씀해 주세요.",
     ],
   },
   {

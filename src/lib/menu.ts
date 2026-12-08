@@ -51,7 +51,7 @@ export const departments: Department[] = [
         title: "눈수술",
         items: [
           { name: "눈밑 지방 재배치 (다크서클 제거)", slug: "under-eye-fat" },
-          { name: "하안검" },
+          { name: "하안검 수술", slug: "lower-blepharoplasty" },
         ],
       },
       {

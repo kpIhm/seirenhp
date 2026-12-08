@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle, Warning } from "@phosphor-icons/react/dist/ssr";
@@ -41,7 +42,7 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
     <div className="mx-auto w-full max-w-4xl px-4 pb-16 pt-10 sm:px-6">
       <Link
         href={`/departments/${p.departmentSlug}`}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+        className="flex w-fit items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
       >
         <ArrowLeft size={16} aria-hidden />
         {p.department} 목록으로
@@ -66,6 +67,21 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
             </li>
           ))}
         </ul>
+        {p.candidatesImage && (
+          <figure className="mt-5 overflow-hidden rounded-2xl border border-border">
+            <Image
+              src={p.candidatesImage.src}
+              alt={p.candidatesImage.alt}
+              width={p.candidatesImage.width}
+              height={p.candidatesImage.height}
+              sizes="(max-width: 896px) 100vw, 896px"
+              className="h-auto w-full"
+            />
+          </figure>
+        )}
+        {p.candidatesNote && (
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{p.candidatesNote}</p>
+        )}
       </section>
 
       {p.facts && (
@@ -166,6 +182,26 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
               </GlassCard>
             ))}
           </div>
+        </section>
+      )}
+
+      {p.aftercare && (
+        <section className="mt-12">
+          <GlassCard strong className="border-2 border-destructive/40">
+            <h2 className="flex items-center gap-2 text-lg font-medium text-foreground sm:text-xl">
+              <Warning size={22} weight="fill" className="text-destructive" aria-hidden />
+              {p.aftercare.title}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-foreground/85">{p.aftercare.body}</p>
+            <ul className="mt-4 space-y-2.5">
+              {p.aftercare.items.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground/85">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-destructive" aria-hidden />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </GlassCard>
         </section>
       )}
 
