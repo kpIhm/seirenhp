@@ -221,7 +221,7 @@ export default function FacelinePage() {
             {doctor.name} {doctor.role}
           </h3>
           <ul className="mt-3 space-y-1 text-sm leading-relaxed text-muted-foreground">
-            <li>안면거상술 2,000례 이상 시행</li>
+            <li>안면거상술 1,200례 이상 시행</li>
             <li>UC San Diego 교수진(Dr. Isse, Sasaki) 내시경 이마거상술 연수</li>
             <li>실리프팅 2,000례 이상 시행, 실루엣소프트 블랙라벨 인증</li>
           </ul>
