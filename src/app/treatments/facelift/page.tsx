@@ -5,10 +5,27 @@ import GlassCard from "@/components/GlassCard";
 import { doctors } from "@/lib/clinic-data";
 
 export const metadata: Metadata = {
-  title: "안면거상술 | 세이렌 클리닉",
+  title: "풀안면거상술(파워 스매스 리프팅) | 서울대입구역 성형외과",
+  alternates: { canonical: "/treatments/facelift" },
   description:
-    "안면거상술 전 꼭 알아야 할 3가지, 수술 종류, 실전 과정을 안내합니다. 세이렌 클리닉의 안면거상술 상담을 확인해보세요.",
+    "안면거상술 전 꼭 알아야 할 3가지, 수술 종류, 실전 과정을 안내합니다. 세이렌의원의 안면거상술 상담을 확인해보세요.",
 };
+
+const facts = [
+  { label: "수술 시간", value: "2~3시간" },
+  { label: "마취", value: "수면마취" },
+  { label: "세안·세발", value: "2~3일 후" },
+  { label: "실밥 제거", value: "7~14일" },
+  { label: "회복 기간", value: "7~10일" },
+];
+
+const cautions = [
+  "수술 후 붓기와 멍이 생길 수 있으며, 개인에 따라 가라앉는 기간이 다릅니다.",
+  "드물게 출혈, 혈종, 감염, 비대칭, 일시적인 감각 저하나 안면신경 손상이 생길 수 있습니다.",
+  "절개선 흉터는 보통 3~6개월에 걸쳐 옅어지며, 정도는 체질에 따라 다릅니다.",
+  "수술 후 정기적으로 내원해 드레싱과 고주파·LED 관리를 받으시게 됩니다.",
+  "복용 중인 약과 지병은 방문 상담 시 꼭 말씀해 주세요.",
+];
 
 const essentials = [
   {
@@ -30,7 +47,7 @@ const essentials = [
 
 const types = [
   {
-    name: "풀안면거상술 (BACK10)",
+    name: "풀안면거상술 (파워 스매스 리프팅)",
     description:
       "귀 위 2~3cm 지점에서 귓바퀴, 귀 뒤 헤어라인까지 절개해 4방향 벡터로 스마스와 피부를 당겨주는 가장 강력한 절개식 리프팅입니다. 팔자주름과 목주름까지 함께 개선됩니다.",
   },
@@ -98,11 +115,11 @@ export default function FacelinePage() {
   return (
     <div className="mx-auto w-full max-w-4xl px-4 pb-16 pt-10 sm:px-6">
       <Link
-        href="/treatments"
+        href="/departments/plastic-surgery"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
       >
         <ArrowLeft size={16} aria-hidden />
-        시술안내 목록으로
+        성형외과 목록으로
       </Link>
 
       <span className="mt-6 inline-flex items-center rounded-full border border-border bg-white/60 px-4 py-1.5 text-xs font-medium text-primary">
@@ -112,9 +129,23 @@ export default function FacelinePage() {
         안면거상술
       </h1>
       <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
-        10년 젊어지는 얼굴성형, &ldquo;BACK10 수술&rdquo;이라 불립니다. 늘어진 얼굴 피부와 근막을
-        동시에 잡아당겨 얼굴 중심의 팔자주름과 목주름까지 개선하는 절개식 리프팅 수술입니다.
+        파워 스매스 리프팅(Power SMAS Lifting)이라고도 부릅니다. 늘어진 얼굴 피부와 근막(스마스)을
+        함께 당겨 중안면·하안면 처짐과 목주름, 팔자·입가 주름 개선을 목표로 하는 절개식 리프팅
+        수술입니다. 필요에 따라 심부볼 지방 제거와 안면 미세 지방흡입을 함께 합니다.
       </p>
+
+      <section className="mt-12">
+        <h2 className="text-xl font-medium text-foreground sm:text-2xl">수술 정보</h2>
+        <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
+          {facts.map((f) => (
+            <GlassCard key={f.label} className="p-5 text-center">
+              <dt className="text-xs text-muted-foreground">{f.label}</dt>
+              <dd className="mt-1 text-base font-medium text-foreground">{f.value}</dd>
+            </GlassCard>
+          ))}
+        </dl>
+        <p className="mt-2 text-xs text-muted-foreground">개인 상태에 따라 달라질 수 있습니다.</p>
+      </section>
 
       <section className="mt-12">
         <h2 className="text-xl font-medium text-foreground sm:text-2xl">
@@ -172,6 +203,17 @@ export default function FacelinePage() {
         </div>
       </section>
 
+      <section className="mt-12">
+        <h2 className="text-xl font-medium text-foreground sm:text-2xl">주의사항 · 부작용</h2>
+        <GlassCard className="mt-5">
+          <ul className="space-y-2.5 text-sm leading-relaxed text-muted-foreground">
+            {cautions.map((c) => (
+              <li key={c}>· {c}</li>
+            ))}
+          </ul>
+        </GlassCard>
+      </section>
+
       {doctor && (
         <GlassCard strong className="mt-12">
           <p className="text-sm font-medium text-primary">담당 의료진</p>
@@ -179,8 +221,8 @@ export default function FacelinePage() {
             {doctor.name} {doctor.role}
           </h3>
           <ul className="mt-3 space-y-1 text-sm leading-relaxed text-muted-foreground">
-            <li>안면거상술 2,000례 이상 시행</li>
-            <li>내시경적 이마거상술 권위자 UC San Diego 교수진(Dr. Isse, Sasaki)에게 술기 전수</li>
+            <li>안면거상술 1,200례 이상 시행</li>
+            <li>UC San Diego 교수진(Dr. Isse, Sasaki) 내시경 이마거상술 연수</li>
             <li>실리프팅 2,000례 이상 시행, 실루엣소프트 블랙라벨 인증</li>
           </ul>
         </GlassCard>
@@ -194,7 +236,7 @@ export default function FacelinePage() {
           자울·유지인대·처짐 정도는 개인마다 달라 상담을 통한 정확한 진단이 필요합니다.
         </p>
         <Link
-          href="/reservation"
+          href={`/reservation?treatment=${encodeURIComponent("풀안면거상술 (파워 스매스 리프팅)")}`}
           className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-medium text-on-primary transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
         >
           온라인 상담 신청하기

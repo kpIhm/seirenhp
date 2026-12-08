@@ -5,8 +5,9 @@ import GlassCard from "@/components/GlassCard";
 import { clinic } from "@/lib/clinic-data";
 
 export const metadata: Metadata = {
-  title: "오시는길 | 세이렌 클리닉",
-  description: "세이렌 클리닉 위치, 주소, 연락처를 안내합니다.",
+  title: "오시는길 | 서울대입구역 4번출구",
+  alternates: { canonical: "/location" },
+  description: "세이렌의원 위치, 주소, 연락처를 안내합니다.",
 };
 
 const mapQuery = encodeURIComponent(clinic.address);
@@ -23,7 +24,7 @@ export default function LocationPage() {
         오시는길
       </span>
       <h1 className="mt-5 text-3xl font-medium leading-snug text-foreground sm:text-4xl">
-        세이렌 클리닉 찾아오시는 길
+        세이렌의원 찾아오시는 길
       </h1>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1.3fr_1fr]">
@@ -31,7 +32,7 @@ export default function LocationPage() {
           <div className="relative h-80 w-full sm:h-[420px]">
             <Image
               src="/오시는길.jpg"
-              alt="세이렌 클리닉 오시는 길 지도"
+              alt="세이렌의원 오시는 길 지도"
               fill
               sizes="(max-width: 1024px) 100vw, 60vw"
               className="object-cover"

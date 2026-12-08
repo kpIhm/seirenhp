@@ -1,38 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import {
+  ArrowRight,
   CalendarCheck,
   MapPinLine,
   PhoneCall,
-  ShieldCheck,
-  Sparkle,
-  UsersThree,
 } from "@phosphor-icons/react/dist/ssr";
 import GlassCard from "@/components/GlassCard";
-import { clinic, treatments } from "@/lib/clinic-data";
+import { clinic, posts } from "@/lib/clinic-data";
+import { departments, specialClinic } from "@/lib/menu";
 
-const values = [
-  {
-    icon: ShieldCheck,
-    title: "청결한 진료 환경",
-    desc: "시술 도구부터 상담 공간까지, 신뢰할 수 있는 위생 기준을 지킵니다.",
-  },
-  {
-    icon: UsersThree,
-    title: "전문의 1:1 상담",
-    desc: "충분한 상담 시간을 통해 개인의 피부·골격 상태에 맞춘 계획을 제안합니다.",
-  },
-  {
-    icon: Sparkle,
-    title: "투명한 시술 안내",
-    desc: "과장 없이 시술 원리와 회복 과정을 있는 그대로 안내드립니다.",
-  },
-];
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
-const featured = [
-  ...treatments.filter((t) => t.category === "성형외과").slice(0, 3),
-  ...treatments.filter((t) => t.category === "피부과").slice(0, 3),
-];
+const mainDepartments = departments.filter((d) => d.slug !== "special-clinic");
 
 export default function Home() {
   return (
@@ -66,10 +49,11 @@ export default function Home() {
                 {clinic.tagline}
                 <br />
                 <span className="text-primary">{clinic.name}</span>
+                <span className="mt-2 block text-xl text-foreground/80 sm:text-2xl">{clinic.departments}</span>
               </h1>
               <p className="mt-5 max-w-md text-base leading-relaxed text-foreground/80 [text-shadow:0_0_4px_#fff,0_0_10px_#fff,0_0_18px_#fff,0_0_24px_#fff]">
-                투명한 상담과 청결한 진료 환경으로 레이저 리프팅, 색소 관리부터
-                눈성형·코성형·안면거상술·지방성형 상담까지 함께합니다.
+                {clinic.slogan}. 서울대입구역에서 안면거상술·실리프팅부터 눈·코·지방성형,
+                레이저와 쁘띠성형까지 진료합니다.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
@@ -79,12 +63,13 @@ export default function Home() {
                   <CalendarCheck size={18} weight="bold" aria-hidden />
                   온라인 상담 예약
                 </Link>
-                <Link
-                  href="/treatments"
+                <a
+                  href={clinic.phoneHref}
                   className="inline-flex items-center gap-2 rounded-full border border-border bg-white/50 px-6 py-3 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-white/80"
                 >
-                  시술 안내 보기
-                </Link>
+                  <PhoneCall size={18} aria-hidden />
+                  전화 상담 {clinic.phone}
+                </a>
               </div>
             </div>
 
@@ -147,85 +132,138 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Value props */}
+      {/* 진료과 바로가기 */}
       <section className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <div className="grid gap-5 sm:grid-cols-3">
-          {values.map(({ icon: Icon, title, desc }) => (
-            <GlassCard key={title}>
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <Icon size={22} weight="duotone" aria-hidden />
-              </div>
-              <h3 className="mt-4 text-lg font-medium text-foreground">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{desc}</p>
-            </GlassCard>
+        <p className="text-sm font-medium text-primary">진료과목</p>
+        <h2 className="mt-1 text-2xl font-medium text-foreground sm:text-3xl">진료과 바로가기</h2>
+        <div className="mt-8 grid gap-5 sm:grid-cols-3">
+          {mainDepartments.map((d) => (
+            <Link
+              key={d.slug}
+              href={`/departments/${d.slug}`}
+              className="block transition-transform duration-200 hover:-translate-y-0.5"
+            >
+              <GlassCard className="flex h-full flex-col">
+                <h3 className="text-xl font-medium text-foreground">{d.label}</h3>
+                <p className="mt-1 text-sm font-medium text-primary">{d.headline}</p>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {d.groups.slice(0, 5).map((g) => g.title).join(" · ")}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                  진료 메뉴 보기 <ArrowRight size={16} aria-hidden />
+                </span>
+              </GlassCard>
+            </Link>
           ))}
         </div>
       </section>
 
-      {/* Featured treatments */}
+      {/* 특화클리닉 */}
       <section className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <div className="flex items-end justify-between">
           <div>
-            <p className="text-sm font-medium text-primary">시술안내</p>
-            <h2 className="mt-1 text-2xl font-medium text-foreground sm:text-3xl">
-              대표 시술 안내
-            </h2>
+            <p className="text-sm font-medium text-primary">특화클리닉</p>
+            <h2 className="mt-1 text-2xl font-medium text-foreground sm:text-3xl">세이렌의원 대표 진료</h2>
           </div>
           <Link
-            href="/treatments"
+            href="/departments/special-clinic"
             className="hidden text-sm font-medium text-primary hover:underline sm:inline"
           >
             전체보기 →
           </Link>
         </div>
-
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((t) => (
-            <GlassCard key={t.name} className="flex flex-col">
-              <span className="inline-flex w-fit items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-                {t.category}
-              </span>
-              <h3 className="mt-3 text-lg font-medium text-foreground">{t.name}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                {t.description}
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {t.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground"
+          {specialClinic.map((item, i) => (
+            <GlassCard key={item.name} className="flex flex-col">
+              <span className="text-sm font-semibold text-primary">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-2 text-lg font-medium text-foreground">{item.name}</h3>
+              {item.note && <p className="mt-1 text-sm text-muted-foreground">{item.note}</p>}
+              <div className="mt-5 flex flex-1 items-end gap-3">
+                {item.slug && (
+                  <Link
+                    href={`/treatments/${item.slug}`}
+                    className="rounded-full border border-border bg-white/60 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-white/90"
                   >
-                    #{tag}
-                  </span>
-                ))}
+                    자세히 보기
+                  </Link>
+                )}
+                <Link
+                  href={`/reservation?treatment=${encodeURIComponent(item.name)}`}
+                  className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-on-primary transition-transform hover:scale-[1.02]"
+                >
+                  상담 신청
+                </Link>
               </div>
             </GlassCard>
           ))}
         </div>
+      </section>
 
-        <Link
-          href="/treatments"
-          className="mt-6 inline-flex text-sm font-medium text-primary hover:underline sm:hidden"
-        >
-          전체보기 →
-        </Link>
+      {/* 대표원장 인사 */}
+      <section className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <GlassCard strong className="flex flex-col gap-6 sm:flex-row sm:items-center">
+          <div className="relative h-36 w-36 shrink-0 self-center overflow-hidden rounded-full bg-primary/10">
+            <Image
+              src="/임기표원장사진up.png"
+              alt="임기표 대표원장 사진"
+              fill
+              sizes="144px"
+              className="object-cover"
+              style={{ objectPosition: "center 20%" }}
+            />
+          </div>
+          <div>
+            <p className="text-sm font-medium text-primary">대표원장 인사말</p>
+            <p className="mt-2 text-lg leading-relaxed text-foreground">
+              축적된 경험과 노하우를 바탕으로, 세심한 디자인과 전문적인 시술로 본연의 아름다움을
+              안전하게 끌어올리겠습니다.
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground">세이렌의원 대표원장 임기표</p>
+            <Link href="/about" className="mt-4 inline-flex text-sm font-medium text-primary hover:underline">
+              병원소개 보기 →
+            </Link>
+          </div>
+        </GlassCard>
+      </section>
+
+      {/* 이벤트·소식 */}
+      <section className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div className="flex items-end justify-between">
+          <h2 className="text-2xl font-medium text-foreground sm:text-3xl">이벤트 · 소식</h2>
+          <Link href="/events" className="text-sm font-medium text-primary hover:underline">
+            전체보기 →
+          </Link>
+        </div>
+        <div className="mt-8 grid gap-5 sm:grid-cols-3">
+          {posts.slice(0, 3).map((post) => (
+            <GlassCard key={post.id} className="flex flex-col">
+              <p className="text-xs text-muted-foreground">
+                <span className="font-medium text-primary">{post.type}</span> · {post.date}
+              </p>
+              <h3 className="mt-2 text-base font-medium text-foreground">{post.title}</h3>
+              <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
+            </GlassCard>
+          ))}
+        </div>
       </section>
 
       {/* CTA band */}
       <section className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <GlassCard strong className="flex flex-col items-center gap-5 py-10 text-center sm:py-14">
           <h2 className="text-2xl font-medium text-foreground sm:text-3xl">
-            나에게 맞는 관리, 상담으로 시작하세요
+            오시는 길 · 진료시간
           </h2>
           <p className="max-w-md text-sm text-muted-foreground">
-            부담 없는 온라인 상담 신청 후 담당 상담팀이 순차적으로 연락드립니다.
+            {clinic.address} ({clinic.landmark})
+            <br />
+            평일 10:00 - 19:00 · 토요일 10:00 - 15:00 · 일요일·공휴일 휴진
           </p>
           <Link
-            href="/reservation"
+            href="/location"
             className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-medium text-on-primary transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
           >
-            <CalendarCheck size={18} weight="bold" aria-hidden />
-            온라인 상담 신청하기
+            <MapPinLine size={18} weight="bold" aria-hidden />
+            오시는 길 보기
           </Link>
         </GlassCard>
       </section>

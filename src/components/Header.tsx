@@ -3,16 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { clinic, navItems } from "@/lib/clinic-data";
 
 export default function Header() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  // 메뉴를 연 페이지 주소를 기억해, 다른 페이지로 이동하면 자동으로 닫힙니다.
+  const [openedAt, setOpenedAt] = useState<string | null>(null);
+  const open = openedAt === pathname;
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
@@ -32,15 +30,15 @@ export default function Header() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex">
+          <nav className="hidden items-center gap-0.5 lg:flex">
             {navItems.map((item) => {
-              const active = pathname === item.href;
+              const active = pathname === item.href || pathname.startsWith(item.href + "/");
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`font-heading rounded-full px-4 py-2 text-sm transition-colors duration-200 ${
+                  className={`font-heading whitespace-nowrap rounded-full px-3 py-2 text-sm transition-colors duration-200 ${
                     active
                       ? "bg-primary text-on-primary"
                       : "text-foreground hover:bg-white/50 hover:text-primary"
@@ -52,7 +50,7 @@ export default function Header() {
             })}
           </nav>
 
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center gap-3 xl:flex">
             <a
               href={clinic.phoneHref}
               className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-on-primary transition-transform duration-150 hover:scale-[1.03] active:scale-[0.97]"
@@ -65,8 +63,8 @@ export default function Header() {
             type="button"
             aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
             aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-            className="flex h-11 w-11 items-center justify-center rounded-full text-foreground md:hidden"
+            onClick={() => setOpenedAt(open ? null : pathname)}
+            className="flex h-11 w-11 items-center justify-center rounded-full text-foreground lg:hidden"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               {open ? (
@@ -90,7 +88,7 @@ export default function Header() {
 
         {open && (
           <nav
-            className="glass-strong mt-2 flex flex-col gap-1 rounded-2xl p-3 md:hidden"
+            className="glass-strong mt-2 flex flex-col gap-1 rounded-2xl p-3 lg:hidden"
             aria-label="모바일 메뉴"
           >
             {navItems.map((item) => {

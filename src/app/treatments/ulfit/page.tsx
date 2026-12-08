@@ -5,7 +5,8 @@ import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import GlassCard from "@/components/GlassCard";
 
 export const metadata: Metadata = {
-  title: "울핏 지방분해 레이저 | 세이렌 클리닉",
+  title: "울핏 지방분해 레이저 | 서울대입구역 피부과",
+  alternates: { canonical: "/treatments/ulfit" },
   description:
     "6mm, 9mm 2단계 초음파 에너지로 진피와 피하지방층에 응고 구역을 형성해 바디리프팅과 탄력 개선을 돕는 울핏 지방분해 레이저를 안내합니다.",
 };
@@ -14,11 +15,11 @@ export default function UlfitPage() {
   return (
     <div className="mx-auto w-full max-w-4xl px-4 pb-16 pt-10 sm:px-6">
       <Link
-        href="/treatments"
+        href="/departments/dermatology"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
       >
         <ArrowLeft size={16} aria-hidden />
-        시술안내 목록으로
+        피부과 목록으로
       </Link>
 
       <span className="mt-6 inline-flex items-center rounded-full border border-border bg-white/60 px-4 py-1.5 text-xs font-medium text-primary">
