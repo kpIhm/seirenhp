@@ -55,6 +55,25 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
       {p.aka && <p className="mt-2 text-sm text-muted-foreground">{p.aka}</p>}
       <p className="mt-5 max-w-2xl text-base leading-relaxed text-foreground/85">{p.summary}</p>
 
+      {p.introImage && (
+        <figure className="mt-8">
+          <div className="overflow-hidden rounded-2xl border border-border">
+            <Image
+              src={p.introImage.src}
+              alt={p.introImage.alt}
+              width={p.introImage.width}
+              height={p.introImage.height}
+              sizes="(max-width: 896px) 100vw, 896px"
+              priority
+              className="h-auto w-full"
+            />
+          </div>
+          {p.introImage.caption && (
+            <figcaption className="mt-2 text-xs text-muted-foreground">{p.introImage.caption}</figcaption>
+          )}
+        </figure>
+      )}
+
       <section className="mt-12">
         <SectionTitle>이런 분께 권합니다</SectionTitle>
         <ul className="mt-5 grid gap-3 sm:grid-cols-3">
@@ -165,6 +184,45 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
               );
             })}
           </div>
+        </section>
+      )}
+
+      {p.beforeAfter && (
+        <section className="mt-12">
+          <SectionTitle>수술 전후 사진</SectionTitle>
+          <div className="mt-5 flex flex-col gap-4">
+            {p.beforeAfter.map((c) => (
+              <figure key={c.before} className="grid grid-cols-2 gap-1.5 overflow-hidden rounded-2xl border border-border bg-white">
+                {(
+                  [
+                    ["수술 전", c.before],
+                    ["수술 후", c.after],
+                  ] as const
+                ).map(([label, src]) => (
+                  <div key={src} className="relative aspect-[2/1]">
+                    <Image
+                      src={src}
+                      alt={`${c.alt} ${label}`}
+                      fill
+                      sizes="(max-width: 896px) 50vw, 448px"
+                      className="object-cover"
+                    />
+                    <span
+                      className={`absolute left-2 top-2 rounded-full px-2.5 py-1 text-[11px] font-medium ${
+                        label === "수술 후" ? "bg-primary text-on-primary" : "bg-black/55 text-white"
+                      }`}
+                    >
+                      {label}
+                    </span>
+                  </div>
+                ))}
+              </figure>
+            ))}
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+            세이렌의원에서 하안검 수술을 받은 분의 사진입니다. 수술 결과와 회복 기간은 개인에 따라 다르며
+            부작용이 생길 수 있습니다.
+          </p>
         </section>
       )}
 

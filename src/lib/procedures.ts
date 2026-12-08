@@ -17,6 +17,7 @@ export type Procedure = {
   aka?: string;
   summary: string;
   metaDescription: string;
+  introImage?: ProcedureImage;
   candidates: string[];
   candidatesImage?: ProcedureImage;
   candidatesNote?: string;
@@ -25,6 +26,7 @@ export type Procedure = {
   sections?: Section[];
   steps?: Step[];
   combos?: { name: string; href?: string; why: string }[];
+  beforeAfter?: { before: string; after: string; alt: string }[];
   aftercare?: { title: string; body: string; items: string[] };
   price?: { label: string; value: string; note: string }[];
   cautions: string[];
@@ -157,6 +159,13 @@ export const procedures: Procedure[] = [
       "눈밑을 절개해 늘어난 눈밑 피부와 불룩한 지방을 정리하고, 남는 지방을 꺼진 눈물고랑으로 옮겨 눈밑 주름까지 함께 다루는 수술입니다.",
     metaDescription:
       "세이렌의원 하안검 수술. 늘어난 눈밑 피부와 불룩한 지방, 눈밑 주름을 함께 정리하는 수술과 외안각 고정술·안륜근 중첩술, 수술 후 주의사항을 안내합니다.",
+    introImage: {
+      src: "/lower-blepharoplasty/eye-first.webp",
+      alt: "눈밑 다크서클과 그늘이 있는 눈가와 정돈된 눈가를 나란히 놓은 참고 이미지",
+      width: 851,
+      height: 382,
+      caption: "동안의 기본 원칙은 눈 주위 First · 이해를 돕기 위한 참고 이미지이며 실제 시술 사례가 아닙니다.",
+    },
     candidates: [
       "눈밑 지방이 불룩하게 튀어나온 분",
       "눈밑 피부가 늘어져 나이 들어 보이는 분",
@@ -206,6 +215,11 @@ export const procedures: Procedure[] = [
         why: "피부 늘어짐이 적고 지방만 불룩한 경우에는 절개 없는 결막 지방 재배치가 맞을 수 있습니다.",
       },
     ],
+    beforeAfter: [1, 2, 3].map((n) => ({
+      before: `/lower-blepharoplasty/case${n}-before.webp`,
+      after: `/lower-blepharoplasty/case${n}-after.webp`,
+      alt: `하안검 수술 사례 ${n}`,
+    })),
     aftercare: {
       title: "수술 후 꼭 지켜 주세요: 지연출혈",
       body: "수술 직후 괜찮아 보여도 지연출혈이 생길 수 있으며, 주로 수술 후 6시간 안에 생깁니다. 지연출혈은 바로 지혈이 필요한 응급상황입니다.",
